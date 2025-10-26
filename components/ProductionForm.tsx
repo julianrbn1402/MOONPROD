@@ -5,7 +5,7 @@ import LogTable from './LogTable';
 
 const InputField: React.FC<{ label: string; id: string; children: React.ReactNode }> = ({ label, id, children }) => (
   <div>
-    <label htmlFor={id} className="block mb-2 text-sm font-medium text-yellow-400">
+    <label htmlFor={id} className="block mb-2 text-sm font-medium text-stone-600">
       {label}
     </label>
     {children}
@@ -195,9 +195,12 @@ const ProductionForm: React.FC = () => {
     }, 500);
   };
 
+  const inputStyles = "bg-white border border-stone-300 text-stone-900 text-sm rounded-lg focus:ring-yellow-500 focus:border-yellow-500 block w-full p-2.5 placeholder-stone-400";
+  const resultStyles = "bg-yellow-200 border border-yellow-300 text-stone-900 text-xl font-mono font-bold rounded-lg block w-full p-3 text-center tracking-widest";
+
   return (
     <>
-      <div className="bg-gray-800 p-6 sm:p-8 rounded-lg shadow-2xl border border-gray-700">
+      <div className="bg-yellow-100 p-6 sm:p-8 rounded-lg shadow-2xl shadow-yellow-300/50 fade-in-up">
         <form onSubmit={handleSubmit} className="space-y-6">
           <InputField label="Waktu dan Tanggal" id="dateTime">
             <input
@@ -205,7 +208,7 @@ const ProductionForm: React.FC = () => {
               id="dateTime"
               value={formData.dateTime}
               onChange={handleInputChange}
-              className="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-yellow-500 focus:border-yellow-500 block w-full p-2.5"
+              className={inputStyles}
               required
             />
           </InputField>
@@ -215,7 +218,7 @@ const ProductionForm: React.FC = () => {
               id="pitLocation"
               value={formData.pitLocation}
               onChange={handlePitChange}
-              className="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-yellow-500 focus:border-yellow-500 block w-full p-2.5"
+              className={inputStyles}
               required
             >
               <option value="">Pilih Lokasi Pit</option>
@@ -233,7 +236,7 @@ const ProductionForm: React.FC = () => {
               value={formData.unitLoader}
               onChange={handleInputChange}
               disabled={!formData.pitLocation || availableLoaders.length === 0}
-              className="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-yellow-500 focus:border-yellow-500 block w-full p-2.5 disabled:bg-gray-600 disabled:cursor-not-allowed"
+              className={`${inputStyles} disabled:bg-stone-200/50 disabled:cursor-not-allowed`}
               required
             >
               <option value="">
@@ -254,7 +257,7 @@ const ProductionForm: React.FC = () => {
                       id="distance"
                       value={formData.distance}
                       onChange={handleInputChange}
-                      className="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-yellow-500 focus:border-yellow-500 block w-full p-2.5"
+                      className={inputStyles}
                       placeholder="Contoh: 1.5"
                       required
                       min="0.1"
@@ -268,7 +271,7 @@ const ProductionForm: React.FC = () => {
                       id="actualHD"
                       value={formData.actualHD}
                       onChange={handleInputChange}
-                      className="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-yellow-500 focus:border-yellow-500 block w-full p-2.5"
+                      className={inputStyles}
                       placeholder="Contoh: 5"
                       required
                       min="0"
@@ -282,7 +285,7 @@ const ProductionForm: React.FC = () => {
                       id="loadingTime"
                       value={formData.loadingTime}
                       onChange={handleInputChange}
-                      className="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-yellow-500 focus:border-yellow-500 block w-full p-2.5"
+                      className={inputStyles}
                       placeholder="Contoh: 3.5"
                       required
                       min="0"
@@ -296,7 +299,7 @@ const ProductionForm: React.FC = () => {
                       id="travelTime"
                       value={formData.travelTime}
                       onChange={handleInputChange}
-                      className="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-yellow-500 focus:border-yellow-500 block w-full p-2.5"
+                      className={inputStyles}
                       placeholder="Contoh: 10"
                       required
                       min="0"
@@ -305,31 +308,23 @@ const ProductionForm: React.FC = () => {
               </InputField>
           </div>
           
-          <div className="border-t border-gray-700 my-6"></div>
-          <h3 className="text-xl font-semibold text-white mb-4 text-center">Hasil Kalkulasi</h3>
+          <div className="border-t border-yellow-300 my-6"></div>
+          <h3 className="text-xl font-semibold text-stone-800 mb-4 text-center">Hasil Kalkulasi</h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
             <div>
-              <label className="block mb-2 text-sm font-medium text-yellow-400">
+              <label className="block mb-2 text-sm font-medium text-stone-600">
                   Plan Speed (KM/H)
               </label>
-              <div 
-                  id="planSpeed"
-                  className="bg-gray-900 border border-gray-600 text-yellow-300 text-xl font-mono font-bold rounded-lg block w-full p-3 text-center tracking-widest"
-                  aria-live="polite"
-              >
+              <div id="planSpeed" className={resultStyles} aria-live="polite">
                   {planSpeed !== null ? planSpeed.toFixed(2) : '-'}
               </div>
             </div>
             <div>
-              <label className="block mb-2 text-sm font-medium text-yellow-400">
+              <label className="block mb-2 text-sm font-medium text-stone-600">
                   Estimasi Speed (KM/H)
               </label>
-              <div 
-                  id="estimasiSpeed"
-                  className="bg-gray-900 border border-gray-600 text-yellow-300 text-xl font-mono font-bold rounded-lg block w-full p-3 text-center tracking-widest"
-                  aria-live="polite"
-              >
+              <div id="estimasiSpeed" className={resultStyles} aria-live="polite">
                   {estimasiSpeed !== null ? estimasiSpeed.toFixed(2) : '-'}
               </div>
             </div>
@@ -337,26 +332,18 @@ const ProductionForm: React.FC = () => {
           
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
             <div>
-              <label className="block mb-2 text-sm font-medium text-yellow-400">
+              <label className="block mb-2 text-sm font-medium text-stone-600">
                   CT Plan (Menit)
               </label>
-              <div 
-                  id="ctPlan"
-                  className="bg-gray-900 border border-gray-600 text-yellow-300 text-xl font-mono font-bold rounded-lg block w-full p-3 text-center tracking-widest"
-                  aria-live="polite"
-              >
+              <div id="ctPlan" className={resultStyles} aria-live="polite">
                   {ctPlan !== null ? ctPlan.toFixed(2) : '-'}
               </div>
             </div>
             <div>
-              <label className="block mb-2 text-sm font-medium text-yellow-400">
+              <label className="block mb-2 text-sm font-medium text-stone-600">
                   CT Aktual (Menit)
               </label>
-              <div 
-                  id="ctActual"
-                  className="bg-gray-900 border border-gray-600 text-yellow-300 text-xl font-mono font-bold rounded-lg block w-full p-3 text-center tracking-widest"
-                  aria-live="polite"
-              >
+              <div id="ctActual" className={resultStyles} aria-live="polite">
                   {ctActual !== null ? ctActual.toFixed(2) : '-'}
               </div>
             </div>
@@ -364,26 +351,18 @@ const ProductionForm: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
             <div>
-              <label className="block mb-2 text-sm font-medium text-yellow-400">
+              <label className="block mb-2 text-sm font-medium text-stone-600">
                   Kebutuhan HD (Unit)
               </label>
-              <div 
-                  id="kebutuhanHD"
-                  className="bg-gray-900 border border-gray-600 text-yellow-300 text-xl font-mono font-bold rounded-lg block w-full p-3 text-center tracking-widest"
-                  aria-live="polite"
-              >
+              <div id="kebutuhanHD" className={resultStyles} aria-live="polite">
                   {kebutuhanHD !== null ? kebutuhanHD.toFixed(2) : '-'}
               </div>
             </div>
             <div>
-              <label className="block mb-2 text-sm font-medium text-yellow-400">
+              <label className="block mb-2 text-sm font-medium text-stone-600">
                   Jumlah HD Aktual (Unit)
               </label>
-              <div 
-                  id="actualHDDisplay"
-                  className="bg-gray-900 border border-gray-600 text-yellow-300 text-xl font-mono font-bold rounded-lg block w-full p-3 text-center tracking-widest"
-                  aria-live="polite"
-              >
+              <div id="actualHDDisplay" className={resultStyles} aria-live="polite">
                   {formData.actualHD || '-'}
               </div>
             </div>
@@ -391,26 +370,18 @@ const ProductionForm: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
             <div>
-              <label className="block mb-2 text-sm font-medium text-yellow-400">
+              <label className="block mb-2 text-sm font-medium text-stone-600">
                   Jumlah Ritasi
               </label>
-              <div 
-                  id="jumlahRitasi"
-                  className="bg-gray-900 border border-gray-600 text-yellow-300 text-xl font-mono font-bold rounded-lg block w-full p-3 text-center tracking-widest"
-                  aria-live="polite"
-              >
+              <div id="jumlahRitasi" className={resultStyles} aria-live="polite">
                   {jumlahRitasi !== null ? jumlahRitasi.toFixed(2) : '-'}
               </div>
             </div>
             <div>
-              <label className="block mb-2 text-sm font-medium text-yellow-400">
+              <label className="block mb-2 text-sm font-medium text-stone-600">
                   Match Factor (Mikro)
               </label>
-              <div 
-                  id="matchFactor"
-                  className="bg-gray-900 border border-gray-600 text-yellow-300 text-xl font-mono font-bold rounded-lg block w-full p-3 text-center tracking-widest"
-                  aria-live="polite"
-              >
+              <div id="matchFactor" className={resultStyles} aria-live="polite">
                   {matchFactor !== null ? matchFactor.toFixed(2) : '-'}
               </div>
             </div>
@@ -418,26 +389,18 @@ const ProductionForm: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
             <div>
-              <label className="block mb-2 text-sm font-medium text-yellow-400">
+              <label className="block mb-2 text-sm font-medium text-stone-600">
                   Prodty Loader (bcm/jam)
               </label>
-              <div 
-                  id="prodtyLoader"
-                  className="bg-gray-900 border border-gray-600 text-yellow-300 text-xl font-mono font-bold rounded-lg block w-full p-3 text-center tracking-widest"
-                  aria-live="polite"
-              >
+              <div id="prodtyLoader" className={resultStyles} aria-live="polite">
                   {prodtyLoader !== null ? prodtyLoader.toFixed(2) : '-'}
               </div>
             </div>
             <div>
-              <label className="block mb-2 text-sm font-medium text-yellow-400">
+              <label className="block mb-2 text-sm font-medium text-stone-600">
                   Prodty Hauler (bcm/jam)
               </label>
-              <div 
-                  id="prodtyHauler"
-                  className="bg-gray-900 border border-gray-600 text-yellow-300 text-xl font-mono font-bold rounded-lg block w-full p-3 text-center tracking-widest"
-                  aria-live="polite"
-              >
+              <div id="prodtyHauler" className={resultStyles} aria-live="polite">
                   {prodtyHauler !== null ? prodtyHauler.toFixed(2) : '-'}
               </div>
             </div>
@@ -446,13 +409,13 @@ const ProductionForm: React.FC = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full text-gray-900 bg-yellow-400 hover:bg-yellow-500 focus:ring-4 focus:outline-none focus:ring-yellow-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center transition-colors duration-200 disabled:bg-yellow-700 disabled:cursor-wait"
+            className="w-full text-white bg-stone-700 hover:bg-stone-800 focus:ring-4 focus:outline-none focus:ring-stone-400 font-bold rounded-lg text-sm px-5 py-2.5 text-center transition-all duration-200 hover:scale-105 disabled:bg-stone-400 disabled:text-stone-600 disabled:cursor-wait disabled:scale-100"
           >
             {isSubmitting ? 'Logging Data...' : 'Submit'}
           </button>
 
           {submissionMessage && (
-            <p className="text-center text-green-400 mt-4">{submissionMessage}</p>
+            <p className="text-center text-stone-700 font-medium mt-4">{submissionMessage}</p>
           )}
         </form>
       </div>

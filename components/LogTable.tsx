@@ -42,7 +42,7 @@ const LogTable: React.FC<LogTableProps> = ({ data }) => {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.setAttribute('href', url);
-    link.setAttribute('download', `moonprod_log_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute('download', `sipintar_log_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -53,19 +53,19 @@ const LogTable: React.FC<LogTableProps> = ({ data }) => {
   }
 
   return (
-    <div className="mt-10 bg-gray-800 p-6 sm:p-8 rounded-lg shadow-2xl border border-gray-700">
+    <div className="mt-10 bg-yellow-100 p-6 sm:p-8 rounded-lg shadow-2xl shadow-yellow-300/50 fade-in-up" style={{ animationDelay: '0.2s' }}>
       <div className="flex justify-between items-center mb-4">
-        <h2 className="text-2xl font-bold text-white">Logged Data</h2>
+        <h2 className="text-2xl font-bold text-stone-800">Logged Data</h2>
         <button
           onClick={handleExport}
-          className="text-gray-900 bg-green-400 hover:bg-green-500 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center transition-colors duration-200"
+          className="text-white bg-stone-700 hover:bg-stone-800 focus:ring-4 focus:outline-none focus:ring-stone-400 font-bold rounded-lg text-sm px-5 py-2.5 text-center transition-all duration-200 hover:scale-105"
         >
           Download as Excel (.csv)
         </button>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full text-sm text-left text-gray-300">
-          <thead className="text-xs text-yellow-400 uppercase bg-gray-700">
+        <table className="w-full text-sm text-left text-stone-700">
+          <thead className="text-xs text-stone-600 uppercase bg-yellow-200">
             <tr>
               <th scope="col" className="px-4 py-3">Waktu</th>
               <th scope="col" className="px-4 py-3">Pit</th>
@@ -79,7 +79,7 @@ const LogTable: React.FC<LogTableProps> = ({ data }) => {
           </thead>
           <tbody>
             {data.map((log) => (
-              <tr key={log.id} className="bg-gray-800 border-b border-gray-700 hover:bg-gray-600">
+              <tr key={log.id} className="border-b border-yellow-200 hover:bg-yellow-200">
                 <td className="px-4 py-4">{new Date(log.dateTime).toLocaleTimeString()}</td>
                 <td className="px-4 py-4">{log.pitLocation}</td>
                 <td className="px-4 py-4">{log.unitLoader}</td>
