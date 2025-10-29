@@ -15,7 +15,7 @@ export interface FormData {
 export interface LogEntry extends FormData {
   id: string;
   planSpeed: number | null;
-  estimasiSpeed: number | null;
+  actualSpeed: number | null;
   ctPlan: number | null;
   ctActual: number | null;
   kebutuhanHD: number | null;
@@ -23,4 +23,6 @@ export interface LogEntry extends FormData {
   matchFactor: number | null;
   prodtyLoader: number | null;
   prodtyHauler: number | null;
+  planProdtyLoader: number | null;
+  planProdtyHauler: number | null;
 }

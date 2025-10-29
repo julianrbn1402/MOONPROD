@@ -71,16 +71,17 @@ const ProductionForm: React.FC = () => {
     return null;
   }, [formData.loadingTime, formData.travelTime]);
 
-  const estimasiSpeed = useMemo(() => {
-    const { distance } = formData;
-    if (distance && ctActual !== null && ctActual > 0) {
+  const actualSpeed = useMemo(() => {
+    const { distance, travelTime } = formData;
+    if (distance && travelTime) {
       const distanceNum = parseFloat(distance);
-      if (!isNaN(distanceNum)) {
-        return (2 * distanceNum * 60) / ctActual;
+      const travelTimeNum = parseFloat(travelTime);
+      if (!isNaN(distanceNum) && !isNaN(travelTimeNum) && (travelTimeNum - 0.5) > 0) {
+        return (2 * distanceNum * 60) / (travelTimeNum - 0.5);
       }
     }
     return null;
-  }, [formData.distance, ctActual]);
+  }, [formData.distance, formData.travelTime]);
 
   const kebutuhanHD = useMemo(() => {
     const { distance, pitLocation, unitLoader } = formData;
@@ -142,6 +143,22 @@ const ProductionForm: React.FC = () => {
     return null;
   }, [jumlahRitasi, formData.actualHD, formData.distance]);
 
+  const planProdtyLoader = useMemo(() => {
+    const { unitLoader } = formData;
+    if (unitLoader && PLAN_PRODUCTIVITY_LOADER[unitLoader]) {
+        return PLAN_PRODUCTIVITY_LOADER[unitLoader];
+    }
+    return null;
+  }, [formData.unitLoader]);
+
+  const planProdtyHauler = useMemo(() => {
+      const { pitLocation } = formData;
+      if (pitLocation && PLAN_PRODUCTIVITY_HAULER[pitLocation]) {
+          return PLAN_PRODUCTIVITY_HAULER[pitLocation];
+      }
+      return null;
+  }, [formData.pitLocation]);
+
 
   useEffect(() => {
     setFormData((prev) => ({ ...prev, dateTime: getInitialDateTime() }));
@@ -174,7 +191,7 @@ const ProductionForm: React.FC = () => {
       id: new Date().toISOString(),
       ...formData,
       planSpeed,
-      estimasiSpeed,
+      actualSpeed,
       ctPlan,
       ctActual,
       kebutuhanHD,
@@ -182,6 +199,8 @@ const ProductionForm: React.FC = () => {
       matchFactor,
       prodtyLoader,
       prodtyHauler,
+      planProdtyLoader,
+      planProdtyHauler,
     };
     
     setTimeout(() => {
@@ -322,10 +341,10 @@ const ProductionForm: React.FC = () => {
             </div>
             <div>
               <label className="block mb-2 text-sm font-medium text-stone-600">
-                  Estimasi Speed (KM/H)
+                  Actual Speed (KM/H)
               </label>
-              <div id="estimasiSpeed" className={resultStyles} aria-live="polite">
-                  {estimasiSpeed !== null ? estimasiSpeed.toFixed(2) : '-'}
+              <div id="actualSpeed" className={resultStyles} aria-live="polite">
+                  {actualSpeed !== null ? actualSpeed.toFixed(2) : '-'}
               </div>
             </div>
           </div>
@@ -402,6 +421,25 @@ const ProductionForm: React.FC = () => {
               </label>
               <div id="prodtyHauler" className={resultStyles} aria-live="polite">
                   {prodtyHauler !== null ? prodtyHauler.toFixed(2) : '-'}
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+            <div>
+              <label className="block mb-2 text-sm font-medium text-stone-600">
+                  Plan Prodty Loader (bcm/jam)
+              </label>
+              <div id="planProdtyLoader" className={resultStyles} aria-live="polite">
+                  {planProdtyLoader !== null ? planProdtyLoader.toFixed(2) : '-'}
+              </div>
+            </div>
+            <div>
+              <label className="block mb-2 text-sm font-medium text-stone-600">
+                  Plan Prodty Hauler (bcm/jam)
+              </label>
+              <div id="planProdtyHauler" className={resultStyles} aria-live="polite">
+                  {planProdtyHauler !== null ? planProdtyHauler.toFixed(2) : '-'}
               </div>
             </div>
           </div>

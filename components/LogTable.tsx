@@ -11,9 +11,9 @@ const LogTable: React.FC<LogTableProps> = ({ data }) => {
 
     const headers = [
       "Date Time", "Pit Location", "Unit Loader", "Distance (KM)", "Actual HD (Unit)", 
-      "Loading Time (Min)", "Travel Time (Min)", "Plan Speed (KM/H)", "Estimasi Speed (KM/H)", 
+      "Loading Time (Min)", "Travel Time (Min)", "Plan Speed (KM/H)", "Actual Speed (KM/H)", 
       "CT Plan (Min)", "CT Actual (Min)", "Kebutuhan HD (Unit)", "Jumlah Ritasi", "Match Factor (Mikro)",
-      "Prodty Loader (bcm/jam)", "Prodty Hauler (bcm/jam)"
+      "Prodty Loader (bcm/jam)", "Prodty Hauler (bcm/jam)", "Plan Prodty Loader (bcm/jam)", "Plan Prodty Hauler (bcm/jam)"
     ];
 
     const formatValue = (value: number | null) => value !== null ? value.toFixed(2) : 'N/A';
@@ -27,14 +27,16 @@ const LogTable: React.FC<LogTableProps> = ({ data }) => {
       row.loadingTime,
       row.travelTime,
       formatValue(row.planSpeed),
-      formatValue(row.estimasiSpeed),
+      formatValue(row.actualSpeed),
       formatValue(row.ctPlan),
       formatValue(row.ctActual),
       formatValue(row.kebutuhanHD),
       formatValue(row.jumlahRitasi),
       formatValue(row.matchFactor),
       formatValue(row.prodtyLoader),
-      formatValue(row.prodtyHauler)
+      formatValue(row.prodtyHauler),
+      formatValue(row.planProdtyLoader),
+      formatValue(row.planProdtyHauler)
     ].join(','));
 
     const csvContent = [headers.join(','), ...rows].join('\n');
