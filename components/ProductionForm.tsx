@@ -12,6 +12,15 @@ const InputField: React.FC<{ label: string; id: string; children: React.ReactNod
   </div>
 );
 
+const pitColorClasses: Record<Pit, string> = {
+  "PIT 13HW": "peer-checked:bg-sky-500 peer-checked:border-sky-600",
+  "PIT 24": "peer-checked:bg-emerald-500 peer-checked:border-emerald-600",
+  "PIT 19AN": "peer-checked:bg-amber-500 peer-checked:border-amber-600",
+  "PIT 19S": "peer-checked:bg-indigo-500 peer-checked:border-indigo-600",
+  "PIT 19AS": "peer-checked:bg-rose-500 peer-checked:border-rose-600",
+};
+
+
 const ProductionForm: React.FC = () => {
   const getInitialDateTime = (): string => {
     const now = new Date();
@@ -164,8 +173,7 @@ const ProductionForm: React.FC = () => {
     setFormData((prev) => ({ ...prev, dateTime: getInitialDateTime() }));
   }, []);
 
-  const handlePitChange = useCallback((e: ChangeEvent<HTMLSelectElement>) => {
-    const newPit = e.target.value as Pit;
+  const handlePitChange = useCallback((newPit: Pit) => {
     setFormData(prev => ({
       ...prev,
       pitLocation: newPit,
@@ -233,20 +241,28 @@ const ProductionForm: React.FC = () => {
           </InputField>
 
           <InputField label="Lokasi Pit" id="pitLocation">
-            <select
-              id="pitLocation"
-              value={formData.pitLocation}
-              onChange={handlePitChange}
-              className={inputStyles}
-              required
-            >
-              <option value="">Pilih Lokasi Pit</option>
-              {PITS.map((pit) => (
-                <option key={pit} value={pit}>
-                  {pit}
-                </option>
-              ))}
-            </select>
+             <div className="flex flex-wrap sm:flex-nowrap gap-2 sm:gap-3">
+                {PITS.map((pit) => (
+                    <div key={pit} className="flex-1 min-w-[calc(50%-0.25rem)] sm:min-w-0">
+                        <input
+                            type="radio"
+                            id={`pit-${pit}`}
+                            name="pitLocation"
+                            value={pit}
+                            checked={formData.pitLocation === pit}
+                            onChange={() => handlePitChange(pit)}
+                            className="hidden peer"
+                            required
+                        />
+                        <label
+                            htmlFor={`pit-${pit}`}
+                            className={`inline-flex items-center justify-center w-full px-3 py-2 text-sm font-medium text-center text-stone-600 bg-white border border-stone-300 rounded-lg cursor-pointer hover:bg-yellow-100 hover:text-stone-800 peer-checked:text-white peer-checked:font-bold transition-all duration-200 ${pitColorClasses[pit]}`}
+                        >
+                            {pit}
+                        </label>
+                    </div>
+                ))}
+            </div>
           </InputField>
 
           <InputField label="Unit Loader" id="unitLoader">
